@@ -34,7 +34,7 @@ export default function Inbox({ initial, error }: { initial: Msg[]; error: strin
           </div>
           <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.message}</p>
           <div className="btns">
-            <a className="btn small primary" href={`mailto:${m.email}?subject=Re: your message`}>Reply</a>
+            <a className="btn small primary" target="_blank" rel="noreferrer" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.email)}&su=${encodeURIComponent("Re: your message")}`}>Reply</a>
             <button className="btn small" onClick={() => toggle(m)}>{m.read ? "Mark unread" : "Mark read"}</button>
             <button className="btn small danger" onClick={() => del(m)}>Delete</button>
           </div>

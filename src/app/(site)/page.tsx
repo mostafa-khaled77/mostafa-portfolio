@@ -157,7 +157,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer>© {new Date().getFullYear()} {c.name} · Next.js · MongoDB</footer>
+      <footer>© {new Date().getFullYear()} {c.name} SWE</footer>
     </>
   );
 }

@@ -43,14 +43,35 @@ export async function removeMessage(id: string) {
 }
 
 /** Optional email alert through Resend's HTTP API (no extra dependency). Does nothing unless all 3 env vars are set. */
+const esc = (s: string) =>
+  s.replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ]!,
+  );
 export async function notifyByEmail(m: { name: string; email: string; message: string }) {
   const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO_EMAIL, from = process.env.CONTACT_FROM;
   if (!key || !to || !from) return;
+  const name = esc(m.name.slice(0, 80)), email = esc(m.email), body = esc(m.message);
+  const html = `<div style="margin:0;padding:24px;background:#f4f4f8;font-family:-apple-system,'Segoe UI',Roboto,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e6e6ee;border-radius:14px;overflow:hidden">
+<tr><td style="background:#8b5cf6;padding:20px 24px;color:#fff;font-size:15px;font-weight:600">New message from your portfolio</td></tr>
+<tr><td style="padding:24px">
+<p style="margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8b8ba3">From</p>
+<p style="margin:0 0 18px;font-size:16px;font-weight:600;color:#1a1a24">${name} &lt;${email}&gt;</p>
+<p style="margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8b8ba3">Message</p>
+<div style="padding:14px 16px;background:#f7f7fb;border-left:3px solid #8b5cf6;border-radius:8px;font-size:15px;line-height:1.65;color:#2a2a38;white-space:pre-wrap">${body}</div>
+<p style="margin:22px 0 0"><a href="mailto:${m.email}" style="display:inline-block;background:#8b5cf6;color:#fff;text-decoration:none;padding:11px 22px;border-radius:9px;font-size:14px;font-weight:600">Reply to ${name}</a></p>
+</td></tr>
+<tr><td style="padding:14px 24px;background:#fafafd;border-top:1px solid #eeeef4;font-size:12px;color:#8b8ba3">Sent from mostafakhalid.vercel.app</td></tr>
+</table></div>`;
   try {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, reply_to: m.email, subject: `Portfolio message from ${m.name.slice(0, 80)}`, text: `${m.message}\n\n${m.name} <${m.email}>` }),
+      headers: { Authorization: Bearer ${key}, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to, reply_to: m.email, subject: New message from ${m.name.slice(0, 80)}, text: ${m.message}\n\n${m.name} <${m.email}>, html }),
       signal: AbortSignal.timeout(6000),
     });
   } catch (e) {
