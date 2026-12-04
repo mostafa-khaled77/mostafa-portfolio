@@ -4,6 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import GithubActivity from "@/components/GithubActivity";
 import { getGithubActivity, loginFromUrl } from "@/lib/github";
 import ProjectCard from "@/components/ProjectCard";
+import ProblemSolving from "@/components/ProblemSolving";
 import CertLightbox from "@/components/CertLightbox";
 
 // Static page. It is rebuilt in the background, and saving in /admin refreshes it immediately.
@@ -48,6 +49,7 @@ export default async function Home() {
       <nav className="nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#problems">Problems</a>
         <a href="#skills">Skills</a>
         <a href="#exp">Experience</a>
         <a href="#contact">Contact</a>
@@ -107,6 +109,8 @@ export default async function Home() {
             <div className="grid">{c.projects.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}</div>
           </div>
         </section>
+
+        <ProblemSolving ps={c.problemSolving} />
 
         <section id="skills">
           <div className="wrap">

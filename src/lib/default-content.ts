@@ -114,6 +114,42 @@ export const defaultContent: SiteContent = {
       featured: false,
     },
   ],
+  problemSolving: {
+    leetcodeUrl: "https://leetcode.com/u/mostafa-khaliid/",
+    repoUrl: "https://github.com/mostafa-khaled77/leetcode-solutions",
+    problems: [
+      {
+        id: "lc-2235",
+        number: 2235,
+        title: "Add Two Integers",
+        url: "https://leetcode.com/problems/add-two-integers/",
+        difficulty: "Easy",
+        pattern: "Math",
+        time: "O(1)",
+        space: "O(1)",
+      },
+      {
+        id: "lc-1929",
+        number: 1929,
+        title: "Concatenation of Array",
+        url: "https://leetcode.com/problems/concatenation-of-array/",
+        difficulty: "Easy",
+        pattern: "Array",
+        time: "O(n)",
+        space: "O(n)",
+      },
+      {
+        id: "lc-1920",
+        number: 1920,
+        title: "Build Array from Permutation",
+        url: "https://leetcode.com/problems/build-array-from-permutation/",
+        difficulty: "Easy",
+        pattern: "Array",
+        time: "O(n)",
+        space: "O(n)",
+      },
+    ],
+  },
   skills: [
     {
       id: "backend",

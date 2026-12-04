@@ -1,7 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 import { connect, hasDb } from "./db";
 import { defaultContent } from "./default-content";
-import type { SiteContent } from "./types";
+import type { ProblemSolving, SiteContent } from "./types";
 
 const SiteModel =
   (mongoose.models.Site as mongoose.Model<{ key: string; data: SiteContent }>) ||
@@ -52,6 +52,19 @@ const url = (v: unknown) => {
 const arr = (v: unknown, max: number) => (Array.isArray(v) ? v.slice(0, max) : []);
 const rec = (v: unknown) => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
 
+function sanitizeProblems(input: unknown): ProblemSolving {
+  const o = rec(input);
+  return {
+    leetcodeUrl: url(o.leetcodeUrl),
+    repoUrl: url(o.repoUrl),
+    problems: arr(o.problems, 500).map((p) => {
+      const q = rec(p);
+      const diff = q.difficulty === "Hard" ? "Hard" : q.difficulty === "Medium" ? "Medium" : "Easy";
+      return { id: str(q.id, 60) || `lc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, number: Math.max(0, Math.min(99999, Math.floor(Number(q.number) || 0))), title: str(q.title, 120), url: url(q.url), difficulty: diff, pattern: str(q.pattern, 60), time: str(q.time, 30), space: str(q.space, 30) } as const;
+    }).filter((p) => p.title),
+  };
+}
+
 // Never trust the client: rebuild every field with a type and length limit.
 export function sanitize(input: unknown): SiteContent {
   const d = rec(input);
@@ -84,6 +97,7 @@ export function sanitize(input: unknown): SiteContent {
         featured: Boolean(o.featured),
       } as const;
     }).filter((p) => p.title),
+    problemSolving: sanitizeProblems(d.problemSolving),
     skills: arr(d.skills, 30).map((s) => {
       const o = rec(s);
       return { id: id(o.id), name: str(o.name, 80), items: strs(o.items, 40) };

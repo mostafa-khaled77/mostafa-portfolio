@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { Experience, Project, SiteContent, SkillGroup } from "@/lib/types";
+import type { Problem, Experience, Project, SiteContent, SkillGroup } from "@/lib/types";
 
 const uid = () => `p-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const lines = (a: string[]) => a.join("\n");
@@ -15,7 +15,7 @@ function move<T>(arr: T[], i: number, d: number) {
   return c;
 }
 
-type Tab = "projects" | "profile" | "skills" | "experience";
+type Tab = "projects" | "problems" | "profile" | "skills" | "experience";
 
 export default function Editor({ initial, canSave }: { initial: SiteContent; canSave: boolean }) {
   const [c, setC] = useState<SiteContent>(initial);
@@ -51,7 +51,7 @@ export default function Editor({ initial, canSave }: { initial: SiteContent; can
   const upSkill = (i: number, patch: Partial<SkillGroup>) => set((d) => ({ ...d, skills: d.skills.map((p, k) => (k === i ? { ...p, ...patch } : p)) }));
   const upExp = (i: number, patch: Partial<Experience>) => set((d) => ({ ...d, experience: d.experience.map((p, k) => (k === i ? { ...p, ...patch } : p)) }));
 
-  const tabs: [Tab, string][] = [["projects", `Projects (${c.projects.length})`], ["profile", "Profile and links"], ["skills", "Skills"], ["experience", "Experience"]];
+  const tabs: [Tab, string][] = [["projects", `Projects (${c.projects.length})`], ["profile", "Profile and links"], ["problems", `Problem solving (${c.problemSolving.problems.length})`], ["skills", "Skills"], ["experience", "Experience"]];
 
   return (
     <main className="wrap adm">
@@ -111,6 +111,46 @@ export default function Editor({ initial, canSave }: { initial: SiteContent; can
               </div>
             </div>
           ))}
+        </>
+      )}
+
+      {tab === "problems" && (
+        <>
+          <div className="box">
+            <label>LeetCode profile link<input value={c.problemSolving.leetcodeUrl} onChange={(e) => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, leetcodeUrl: e.target.value } }))} /></label>
+            <label>Solutions repo link<input value={c.problemSolving.repoUrl} onChange={(e) => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, repoUrl: e.target.value } }))} /></label>
+            <p className="hint">The Solved / Easy / Medium / Hard counters on the site are counted from the list below.</p>
+          </div>
+          <button className="btn small primary" style={{ marginBottom: 16 }} onClick={() => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, problems: [{ id: uid(), number: 0, title: "New problem", url: "", difficulty: "Easy", pattern: "", time: "", space: "" }, ...d.problemSolving.problems] } }))}>+ Add problem</button>
+          {c.problemSolving.problems.map((p, i) => {
+            const up = (patch: Partial<Problem>) => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, problems: d.problemSolving.problems.map((x, k) => (k === i ? { ...x, ...patch } : x)) } }));
+            return (
+              <div className="box" key={p.id}>
+                <div className="row">
+                  <label>LeetCode number<input type="number" value={p.number} onChange={(e) => up({ number: Number(e.target.value) })} /></label>
+                  <label>Title<input value={p.title} onFocus={(e) => e.target.value.startsWith("New ") && e.target.select()} onChange={(e) => up({ title: e.target.value })} /></label>
+                </div>
+                <label>Problem link<input value={p.url} onChange={(e) => up({ url: e.target.value })} placeholder="https://leetcode.com/problems/..." /></label>
+                <div className="row">
+                  <label>Difficulty
+                    <select value={p.difficulty} onChange={(e) => up({ difficulty: e.target.value as Problem["difficulty"] })}>
+                      <option>Easy</option><option>Medium</option><option>Hard</option>
+                    </select>
+                  </label>
+                  <label>Pattern (e.g. Array, Two Pointers)<input value={p.pattern} onChange={(e) => up({ pattern: e.target.value })} /></label>
+                </div>
+                <div className="row">
+                  <label>Time complexity<input value={p.time} onChange={(e) => up({ time: e.target.value })} placeholder="O(n)" /></label>
+                  <label>Space complexity<input value={p.space} onChange={(e) => up({ space: e.target.value })} placeholder="O(1)" /></label>
+                </div>
+                <div className="btns">
+                  <button className="btn small" onClick={() => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, problems: move(d.problemSolving.problems, i, -1) } }))}>↑ Up</button>
+                  <button className="btn small" onClick={() => set((d) => ({ ...d, problemSolving: { ...d.problemSolving, problems: move(d.problemSolving.problems, i, 1) } }))}>↓ Down</button>
+                  <button className="btn small danger" onClick={() => confirm(`Delete "${p.title}"?`) && set((d) => ({ ...d, problemSolving: { ...d.problemSolving, problems: d.problemSolving.problems.filter((_, k) => k !== i) } }))}>Delete</button>
+                </div>
+              </div>
+            );
+          })}
         </>
       )}
 

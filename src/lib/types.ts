@@ -25,6 +25,19 @@ export type Experience = {
   certImage?: string;
 };
 
+export type Problem = {
+  id: string;
+  number: number;
+  title: string;
+  url: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  pattern: string;
+  time: string;
+  space: string;
+};
+
+export type ProblemSolving = { leetcodeUrl: string; repoUrl: string; problems: Problem[] };
+
 export type SiteContent = {
   name: string;
   title: string;
@@ -34,6 +47,7 @@ export type SiteContent = {
   email: string;
   links: { github: string; linkedin: string; cv: string };
   projects: Project[];
+  problemSolving: ProblemSolving;
   skills: SkillGroup[];
   experience: Experience[];
   education: { degree: string; school: string; note: string };
