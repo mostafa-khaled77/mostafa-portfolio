@@ -157,7 +157,7 @@ export default function Editor({ initial, canSave }: { initial: SiteContent; can
 
       {tab === "experience" && (
         <>
-          <button className="btn small primary" style={{ marginBottom: 16 }} onClick={() => set((d) => ({ ...d, experience: [{ id: uid(), role: "New role", org: "", period: "", points: [], cert: "" }, ...d.experience] }))}>+ Add entry</button>
+          <button className="btn small primary" style={{ marginBottom: 16 }} onClick={() => set((d) => ({ ...d, experience: [{ id: uid(), role: "New role", org: "", period: "", points: [], cert: "", certImage: "" }, ...d.experience] }))}>+ Add entry</button>
           {c.experience.map((x, i) => (
             <div className="box" key={x.id}>
               <div className="row">
@@ -166,6 +166,7 @@ export default function Editor({ initial, canSave }: { initial: SiteContent; can
               </div>
               <label>Period<input value={x.period} onChange={(e) => upExp(i, { period: e.target.value })} /></label>
               <label>Certificate line (optional)<input value={x.cert ?? ""} onChange={(e) => upExp(i, { cert: e.target.value })} /></label>
+              <label>Certificate image path (optional)<input placeholder="/cert-alumil.png" value={x.certImage ?? ""} onChange={(e) => upExp(i, { certImage: e.target.value })} /></label>
               <label>Points (one per line)<textarea value={lines(x.points)} onChange={(e) => upExp(i, { points: e.target.value.split("\n") })} onBlur={() => upExp(i, { points: fromLines(x.points.join("\n")) })} /></label>
               <div className="btns">
                 <button className="btn small" onClick={() => set((d) => ({ ...d, experience: move(d.experience, i, -1) }))}>↑ Up</button>

@@ -22,6 +22,7 @@ export type Experience = {
   period: string;
   points: string[];
   cert?: string; // optional certificate line, e.g. "Certificate: Name, 1 Jan 2026"
+  certImage?: string;
 };
 
 export type SiteContent = {

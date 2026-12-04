@@ -1,10 +1,12 @@
+import { ago } from '@/lib/github';
 import type { SiteContent } from "./types";
 
 // Built from Mostafa's CV and his public GitHub repos. Edit everything from /admin once the database is connected.
 export const defaultContent: SiteContent = {
   name: "Mostafa Khaled",
   title: "Full-Stack Developer",
-  tagline: "I build REST APIs and the interfaces on top of them. Node.js, MongoDB, React and Next.js.",
+  tagline:
+    "I build REST APIs and the interfaces on top of them. Node.js, MongoDB, React and Next.js.",
   about:
     "Computer Science graduate-to-be and full-stack developer. I design Express and MongoDB back ends with JWT auth, role-based access and strict validation, and ship fast React and Next.js front ends. I care about clean structure, fast pages and code other people can read. Looking for a full-stack or back-end internship or junior role.",
   location: "Cairo, Egypt",
@@ -30,7 +32,15 @@ export const defaultContent: SiteContent = {
         "Joi validation and a central error handler",
         "Booking module in progress: overlap checks and safe concurrent bookings",
       ],
-      stack: ["Node.js", "Express 5", "MongoDB", "Mongoose", "JWT", "Passport", "Joi"],
+      stack: [
+        "Node.js",
+        "Express 5",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "Passport",
+        "Joi",
+      ],
       github: "https://github.com/mostafa-khaled77/hotel-management-system",
       live: "",
       featured: true,
@@ -51,7 +61,16 @@ export const defaultContent: SiteContent = {
         "Password reset by expiring JWT link, Nodemailer and EJS pages",
         "Multer uploads, price filtering, paginated authors, Helmet and CORS",
       ],
-      stack: ["Node.js", "Express 5", "MongoDB", "Mongoose", "JWT", "Joi", "Multer", "Nodemailer"],
+      stack: [
+        "Node.js",
+        "Express 5",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "Joi",
+        "Multer",
+        "Nodemailer",
+      ],
       github: "https://github.com/mostafa-khaled77/book-store-api",
       live: "",
       featured: true,
@@ -63,7 +82,8 @@ export const defaultContent: SiteContent = {
       problem: "",
       solution: "",
       status: "done",
-      summary: "A storefront on the Next.js App Router with ISR for fast catalog pages.",
+      summary:
+        "A storefront on the Next.js App Router with ISR for fast catalog pages.",
       highlights: [
         "Cart and wishlist state with optimistic updates and rollback",
         "Server Actions with cache revalidation",
@@ -81,8 +101,13 @@ export const defaultContent: SiteContent = {
       problem: "",
       solution: "",
       status: "done",
-      summary: "A team-built personal finance dashboard for expenses, savings goals, currency conversion and market news.",
-      highlights: ["Chart.js visualisations", "Currency conversion through an external REST API", "Client-side routing"],
+      summary:
+        "A team-built personal finance dashboard for expenses, savings goals, currency conversion and market news.",
+      highlights: [
+        "Chart.js visualisations",
+        "Currency conversion through an external REST API",
+        "Client-side routing",
+      ],
       stack: ["JavaScript", "Bootstrap 5", "Chart.js"],
       github: "https://github.com/mostafa-khaled77/masrofy",
       live: "",
@@ -90,14 +115,69 @@ export const defaultContent: SiteContent = {
     },
   ],
   skills: [
-    { id: "backend", name: "Back end", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Role-based access", "MVC", "Middleware", "Multer", "Nodemailer", "EJS"] },
+    {
+      id: "backend",
+      name: "Back end",
+      items: [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "JWT auth",
+        "Role-based access",
+        "MVC",
+        "Middleware",
+        "Multer",
+        "Nodemailer",
+        "EJS",
+      ],
+    },
     { id: "db", name: "Databases", items: ["MongoDB", "Mongoose"] },
-    { id: "frontend", name: "Front end", items: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3"] },
-    { id: "ui", name: "Styling and UI", items: ["Tailwind CSS", "Bootstrap", "MUI", "shadcn/ui"] },
-    { id: "state", name: "State and data", items: ["Redux Toolkit", "Context API", "TanStack Query", "Axios", "Fetch API"] },
-    { id: "forms", name: "Forms and validation", items: ["React Hook Form", "Zod", "Joi"] },
+    {
+      id: "frontend",
+      name: "Front end",
+      items: [
+        "React.js",
+        "Next.js",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+      ],
+    },
+    {
+      id: "ui",
+      name: "Styling and UI",
+      items: ["Tailwind CSS", "Bootstrap", "MUI", "shadcn/ui"],
+    },
+    {
+      id: "state",
+      name: "State and data",
+      items: [
+        "Redux Toolkit",
+        "Context API",
+        "TanStack Query",
+        "Axios",
+        "Fetch API",
+      ],
+    },
+    {
+      id: "forms",
+      name: "Forms and validation",
+      items: ["React Hook Form", "Zod", "Joi"],
+    },
     { id: "security", name: "Security", items: ["bcryptjs", "Helmet", "CORS"] },
-    { id: "tools", name: "Tools and languages", items: ["Git", "GitHub", "npm", "JavaScript", "TypeScript", "C++ (basics)"] },
+    {
+      id: "tools",
+      name: "Tools and languages",
+      items: [
+        "Git",
+        "GitHub",
+        "npm",
+        "JavaScript",
+        "TypeScript",
+        "C++ (basics)",
+      ],
+    },
   ],
   experience: [
     {
@@ -111,21 +191,27 @@ export const defaultContent: SiteContent = {
         "Configured firewalls and routing, handled support and IT asset management.",
       ],
       cert: "Certificate: Summer Internship Program, IT Department, one month training. Issued 9 Aug 2026.",
+      certImage: "/cert-alumil.png",
     },
     {
       id: "nti",
       role: "Web Design Training",
       org: "National Telecommunication Institute (NTI)",
       period: "Jun 2026 - Jul 2026",
-      points: ["Built Masrofy with a team: charts, client-side routing and a currency conversion API."],
+      points: [
+        "Built Masrofy with a team: charts, client-side routing and a currency conversion API.",
+      ],
     },
     {
       id: "route",
       role: "Front-End Development Program",
       org: "Route Academy",
       period: "Jun 2025 - Feb 2026",
-      points: ["React, Next.js, TypeScript, state management, REST integration, performance and Git workflows."],
+      points: [
+        "React, Next.js, TypeScript, state management, REST integration, performance and Git workflows.",
+      ],
       cert: "Certificate: Frontend development diploma, 2 Dec 2026.",
+      certImage: "/cert-route.jpg",
     },
   ],
   education: {

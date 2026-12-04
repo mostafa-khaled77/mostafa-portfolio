@@ -4,6 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import GithubActivity from "@/components/GithubActivity";
 import { getGithubActivity, loginFromUrl } from "@/lib/github";
 import ProjectCard from "@/components/ProjectCard";
+import CertLightbox from "@/components/CertLightbox";
 
 // Static page. It is rebuilt in the background, and saving in /admin refreshes it immediately.
 export const revalidate = 3600;
@@ -133,6 +134,7 @@ export default async function Home() {
                   <h3>{e.role} <span>· {e.org}</span></h3>
                   <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   {e.cert && <p className="cert">{e.cert}</p>}
+                  {e.certImage && <CertLightbox items={[{ src: e.certImage, alt: `${e.role} certificate` }]} />}
                 </div>
               ))}
             </div>

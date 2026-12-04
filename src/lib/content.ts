@@ -15,7 +15,12 @@ export async function getContent(): Promise<SiteContent> {
     if (!doc) return defaultContent;
     const data = doc.data as SiteContent;
     // Older saved content has no problem/solution fields yet.
-    return { ...defaultContent, ...data, projects: (data.projects || []).map((p) => ({ ...p, problem: p.problem ?? "", solution: p.solution ?? "" })) };
+    return {
+      ...defaultContent,
+      ...data,
+      projects: (data.projects || []).map((p) => ({ ...p, problem: p.problem ?? "", solution: p.solution ?? "" })),
+      experience: (data.experience || []).map((e) => ({ ...e, certImage: assetPath(e.certImage) })),
+    };
   } catch (e) {
     console.error("content load failed, using defaults", e);
     return defaultContent;
@@ -28,6 +33,11 @@ export async function saveContent(data: SiteContent) {
 }
 
 const str = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const assetPath = (v: unknown) => {
+  const s = str(v, 500);
+  const path = s.startsWith("/public/") ? s.slice("/public".length) : s;
+  return path.startsWith("/") && !path.startsWith("//") ? path : "";
+};
 const strs = (v: unknown, max = 40) => (Array.isArray(v) ? v.map((x) => str(x, 300)).filter(Boolean).slice(0, max) : []);
 const url = (v: unknown) => {
   const s = str(v, 500);
@@ -80,7 +90,7 @@ export function sanitize(input: unknown): SiteContent {
     }).filter((s) => s.name),
     experience: arr(d.experience, 20).map((e) => {
       const o = rec(e);
-      return { id: id(o.id), role: str(o.role, 120), org: str(o.org, 160), period: str(o.period, 60), points: strs(o.points, 10), cert: str(o.cert, 200) };
+      return { id: id(o.id), role: str(o.role, 120), org: str(o.org, 160), period: str(o.period, 60), points: strs(o.points, 10), cert: str(o.cert, 200), certImage: assetPath(o.certImage) };
     }).filter((e) => e.role),
     education: { degree: str(edu.degree, 200), school: str(edu.school, 200), note: str(edu.note, 200) },
     languages: strs(d.languages, 10),
