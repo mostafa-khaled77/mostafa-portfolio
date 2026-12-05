@@ -1,5 +1,4 @@
 import { getContent } from "@/lib/content";
-import Intro from "@/components/Intro";
 import ContactForm from "@/components/ContactForm";
 import GithubActivity from "@/components/GithubActivity";
 import { getGithubActivity, loginFromUrl } from "@/lib/github";
@@ -41,7 +40,6 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <Intro />
       <div className="aur" aria-hidden="true"><i /><i /><i /></div>
       
       <div id="glow" aria-hidden="true" />

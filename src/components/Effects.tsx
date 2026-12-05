@@ -12,7 +12,6 @@ export default function Effects() {
       (es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }),
       { threshold: 0.12 },
     );
-    document.querySelectorAll(".rv").forEach((n) => io.observe(n));
     cleanups.push(() => io.disconnect());
 
     const links = document.querySelectorAll<HTMLAnchorElement>(".nav a");
@@ -22,7 +21,6 @@ export default function Effects() {
       }),
       { rootMargin: "-45% 0px -50%" },
     );
-    document.querySelectorAll("section[id]").forEach((s) => so.observe(s));
     cleanups.push(() => so.disconnect());
 
     if (fine) {
@@ -43,25 +41,51 @@ export default function Effects() {
       };
       loop();
       cleanups.push(() => { removeEventListener("pointermove", move); cancelAnimationFrame(raf); });
-
-      document.querySelectorAll<HTMLElement>(".card").forEach((c) => {
-        const m = (ev: PointerEvent) => {
-          const b = c.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
-          c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
-          c.style.transform = `perspective(900px) rotateX(${(y / b.height - 0.5) * -5}deg) rotateY(${(x / b.width - 0.5) * 5}deg) translateY(-4px)`;
-        };
-        const l = () => (c.style.transform = "");
-        c.addEventListener("pointermove", m); c.addEventListener("pointerleave", l);
-      });
-      document.querySelectorAll<HTMLElement>(".btn").forEach((b) => {
-        const m = (ev: PointerEvent) => {
-          const r = b.getBoundingClientRect();
-          b.style.transform = `translate(${(ev.clientX - r.left - r.width / 2) * 0.18}px,${(ev.clientY - r.top - r.height / 2) * 0.3}px)`;
-        };
-        const l = () => (b.style.transform = "");
-        b.addEventListener("pointermove", m); b.addEventListener("pointerleave", l);
-      });
     }
+
+    // Pointer handlers are attached once per element (data-fx guard), so rescanning is safe.
+    const bind = (n: HTMLElement, onMove: (ev: PointerEvent) => void, onLeave: (ev: PointerEvent) => void) => {
+      if (n.dataset.fx) return;
+      n.dataset.fx = "1";
+      n.addEventListener("pointermove", onMove);
+      n.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => { n.removeEventListener("pointermove", onMove); n.removeEventListener("pointerleave", onLeave); });
+    };
+    const cardMove = (c: HTMLElement) => (ev: PointerEvent) => {
+      const b = c.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+      c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+      c.style.transform = `perspective(900px) rotateX(${(y / b.height - 0.5) * -5}deg) rotateY(${(x / b.width - 0.5) * 5}deg) translateY(-4px)`;
+    };
+    const btnMove = (b: HTMLElement) => (ev: PointerEvent) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(ev.clientX - r.left - r.width / 2) * 0.18}px,${(ev.clientY - r.top - r.height / 2) * 0.3}px)`;
+    };
+    const reset = (ev: PointerEvent) => { (ev.currentTarget as HTMLElement).style.transform = ""; };
+
+    // One pass over whatever is on screen right now.
+    const scan = () => {
+      document.querySelectorAll(".rv:not(.in)").forEach((n) => io.observe(n));
+      document.querySelectorAll("section[id]").forEach((s) => so.observe(s));
+      if (fine) {
+        document.querySelectorAll<HTMLElement>(".card").forEach((c) => bind(c, cardMove(c), reset));
+        document.querySelectorAll<HTMLElement>(".btn").forEach((b) => bind(b, btnMove(b), reset));
+      }
+    };
+
+    // The layout stays mounted across client-side navigation, so a page rendered
+    // after "back" (or any later DOM change) needs a fresh pass. Without this the
+    // new .rv nodes never get .in and the page stays at opacity 0.
+    let q = 0;
+    const mo = new MutationObserver((ms) => {
+      for (const m of ms) if (m.addedNodes.length) {
+        if (!q) q = requestAnimationFrame(() => { q = 0; scan(); });
+        return;
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    cleanups.push(() => { mo.disconnect(); cancelAnimationFrame(q); });
+
+    scan();
     return () => cleanups.forEach((f) => f());
   }, []);
   return null;
